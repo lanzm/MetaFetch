@@ -8,8 +8,8 @@
 [![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-频道交流-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/MetaFetchNodes)
 <!-- STATS_BADGE_START -->
-![Update](https://img.shields.io/badge/Updated-2026--12--02_10%3A00%3A28-green.svg?style=flat-square)
-![Nodes](https://img.shields.io/badge/Valid_Nodes-206-orange.svg?style=flat-square)
+![Update](https://img.shields.io/badge/Updated-2026--12--02_11%3A00%3A30-green.svg?style=flat-square)
+![Nodes](https://img.shields.io/badge/Valid_Nodes-216-orange.svg?style=flat-square)
 ![Sources](https://img.shields.io/badge/Active_Sources-7-blue.svg?style=flat-square)
 <!-- STATS_BADGE_END -->
 [![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE)
@@ -104,14 +104,14 @@
 ## 📊 节点分布统计
 
 <!-- STATS_TABLE_START -->
-> 更新时间：`2026-12-02 10:00:28`
-> 运行分析：从 `7` 个活跃源中抓取 `440` 个节点，耗时 `0.96s`。去重后保留 `206` 个有效节点。
+> 更新时间：`2026-12-02 11:00:30`
+> 运行分析：从 `7` 个活跃源中抓取 `432` 个节点，耗时 `0.74s`。去重后保留 `216` 个有效节点。
 
 <div style="overflow-x: auto;">
 
-| 地区分布 | 🇭🇰香港 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇰🇷韩国 | 🇩🇪德国 | 🇬🇧英国 | 🇫🇷法国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇨🇭瑞士 | 🇮🇳印度 | 🇮🇹意大利 | 🇪🇸西班牙 | 🇵🇱波兰 | 🇦🇹奥地利 | 🇦🇪阿联酋 | 🇨🇾塞浦路斯 | 🇺🇦乌克兰 | 🇪🇪爱沙尼亚 | 🌍其他 | **总计** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **数量** | 3 | 3 | 2 | 100 | 5 | 2 | 14 | 16 | 2 | 4 | 12 | 10 | 1 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 19 | **206** |
+| 地区分布 | 🇭🇰香港 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇰🇷韩国 | 🇩🇪德国 | 🇬🇧英国 | 🇫🇷法国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇮🇳印度 | 🇦🇺澳大利亚 | 🇮🇹意大利 | 🇪🇸西班牙 | 🇫🇮芬兰 | 🇸🇪瑞典 | 🇵🇱波兰 | 🇦🇪阿联酋 | 🇪🇪爱沙尼亚 | 🌍其他 | **总计** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **数量** | 3 | 2 | 1 | 101 | 5 | 2 | 11 | 17 | 3 | 2 | 20 | 15 | 2 | 1 | 1 | 2 | 2 | 2 | 1 | 1 | 2 | 20 | **216** |
 
 </div>
 <!-- STATS_TABLE_END -->
@@ -121,7 +121,7 @@
 <!-- SOURCE_STATS_TABLE_START -->
 ### 📡 各订阅源贡献度明细
 
-> 数据计算时间：`2026-12-02 10:00:27`
+> 数据计算时间：`2026-12-02 11:00:30`
 
 <table width="100%"><tr><td>
 
@@ -129,14 +129,14 @@
 
 | 排名 | 订阅源名称 | 有效节点数 | 节点贡献占比 |
 | :---: | :--- | :---: | :---: |
-| 1 | `🏆 huiwin NodeCollection (4h 自动测速清洗)` | **88** 个 | `42.72%` |
-| 2 | `⚡ 0xRadikal Top 100 (15min 真实测活极速源)` | **60** 个 | `29.13%` |
-| 3 | `📡 shaoyouvip 每日实测` | **39** 个 | `18.93%` |
-| 4 | `📱 Pawdroid 免费节点库` | **10** 个 | `4.85%` |
-| 5 | `[动态日期] NodeFree YAML` | **6** 个 | `2.91%` |
-| 6 | `📡 Zhangkai 系列 (speednodes)` | **2** 个 | `0.97%` |
-| 7 | `🐱 PuddinCat BestClash (30min 实测)` | **1** 个 | `0.49%` |
-| **-** | **去重后总计** | **206** 个 | `100.00%` |
+| 1 | `🏆 huiwin NodeCollection (4h 自动测速清洗)` | **88** 个 | `40.74%` |
+| 2 | `⚡ 0xRadikal Top 100 (15min 真实测活极速源)` | **78** 个 | `36.11%` |
+| 3 | `📡 shaoyouvip 每日实测` | **34** 个 | `15.74%` |
+| 4 | `📱 Pawdroid 免费节点库` | **7** 个 | `3.24%` |
+| 5 | `[动态日期] NodeFree YAML` | **6** 个 | `2.78%` |
+| 6 | `📡 Zhangkai 系列 (speednodes)` | **2** 个 | `0.93%` |
+| 7 | `🐱 PuddinCat BestClash (30min 实测)` | **1** 个 | `0.46%` |
+| **-** | **去重后总计** | **216** 个 | `100.00%` |
 
 </div>
 
