@@ -73,8 +73,11 @@ sources:
         mixed_sources = _normalize_private_sources(yaml.safe_load(mixed_yaml))
         self.assertEqual(len(mixed_sources), 3)
         self.assertFalse(mixed_sources[0]['is_private'])
+        self.assertTrue(mixed_sources[0]['_hide_url'])
         self.assertTrue(mixed_sources[1]['is_private'])
+        self.assertTrue(mixed_sources[1]['_hide_url'])
         self.assertTrue(mixed_sources[2]['is_private'])
+        self.assertTrue(mixed_sources[2]['_hide_url'])
 
     def test_main_keeps_existing_output_when_all_nodes_are_invalid(self):
         import asyncio

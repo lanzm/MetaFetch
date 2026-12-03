@@ -18,6 +18,9 @@ URL_EXTRACT_PATTERN = re.compile(r'https?://[^\s)\]]+')
 YAML_FALLBACK_PATTERN = re.compile(r'-\s*(\{.*?name:.*?\})', re.DOTALL)
 from utils.constants import ALLOWED_PROTOCOLS
 
+REDACTED_URL_PLACEHOLDER = "[REDACTED_PRIVATE_URL]"
+_ANY_URL_RE = re.compile(r'https?://[^\s\'"`<>)\]]+')
+
 DEFAULT_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
@@ -74,8 +77,24 @@ class Fetcher:
             await self._insecure_client.aclose()
             self._insecure_client = None
 
-    async def fetch_nodes(self, url: str, filters: Optional[Dict[str, Any]] = None, is_private: bool = False, verify_tls: bool = True, recursion_depth: int = 0) -> List[Node]:
-        return await self._fetch_nodes_internal(url, filters, is_private=is_private, verify_tls=verify_tls, recursion_depth=recursion_depth)
+    @staticmethod
+    def _mask_url(url: str, hide_url: bool) -> str:
+        return REDACTED_URL_PLACEHOLDER if hide_url else url
+
+    @staticmethod
+    def _redact_text(text: str, raw_url: str, hide_url: bool) -> str:
+        if not hide_url or not text:
+            return text
+        sanitized = _ANY_URL_RE.sub(REDACTED_URL_PLACEHOLDER, text)
+        if raw_url:
+            sanitized = sanitized.replace(raw_url, REDACTED_URL_PLACEHOLDER)
+            parsed = urlparse(raw_url)
+            if parsed.hostname:
+                sanitized = sanitized.replace(parsed.hostname, "[REDACTED_HOST]")
+        return sanitized
+
+    async def fetch_nodes(self, url: str, filters: Optional[Dict[str, Any]] = None, is_private: bool = False, verify_tls: bool = True, recursion_depth: int = 0, hide_url: Optional[bool] = None) -> List[Node]:
+        return await self._fetch_nodes_internal(url, filters, is_private=is_private, verify_tls=verify_tls, recursion_depth=recursion_depth, hide_url=hide_url)
 
     async def _validate_fetch_url(self, url: str) -> None:
         parsed = urlparse(url)
@@ -92,7 +111,7 @@ class Fetcher:
         if not addresses or any(not address.is_global for address in addresses):
             raise ValueError(f"Rejected fetch URL resolving to non-public address: {host}")
 
-    async def _request_limited(self, client: httpx.AsyncClient, url: str) -> bytes:
+    async def _request_limited(self, client: httpx.AsyncClient, url: str, hide_url: bool = False) -> bytes:
         current_url = url
         for redirect_count in range(MAX_REDIRECTS + 1):
             await self._validate_fetch_url(current_url)
@@ -105,7 +124,7 @@ class Fetcher:
                         current_url = urljoin(current_url, location)
                         continue
                     if response.status_code != 200:
-                        logger.debug(f"HTTP {response.status_code} on {current_url}")
+                        logger.debug(f"HTTP {response.status_code} on {self._mask_url(current_url, hide_url)}")
                         return b""
                     declared_length = response.headers.get("content-length")
                     if declared_length and int(declared_length) > MAX_RESPONSE_BYTES:
@@ -120,13 +139,15 @@ class Fetcher:
                     return b"".join(chunks)
         raise ValueError("Redirect limit exceeded")
 
-    async def _fetch_nodes_internal(self, url: str, filters: Optional[Dict[str, Any]] = None, is_private: bool = False, verify_tls: bool = True, recursion_depth: int = 0) -> List[Node]:
+    async def _fetch_nodes_internal(self, url: str, filters: Optional[Dict[str, Any]] = None, is_private: bool = False, verify_tls: bool = True, recursion_depth: int = 0, hide_url: Optional[bool] = None) -> List[Node]:
+        should_hide_url = bool(is_private) if hide_url is None else bool(hide_url)
         is_recursive = url.startswith('*')
         if is_recursive:
             url = url[1:]
+        display_url = self._mask_url(url, should_hide_url)
 
         if recursion_depth > MAX_RECURSION_DEPTH:
-            logger.warning(f"Recursive fetch depth limit reached for {url}")
+            logger.warning(f"Recursive fetch depth limit reached for {display_url}")
             return []
 
         # 更加健壮的 GitHub 镜像生成逻辑
@@ -151,7 +172,8 @@ class Fetcher:
                 with open(clean_file_path, 'r', encoding='utf-8') as f:
                     content = f.read()
             except Exception as e:
-                logger.warning(f"Failed to read local file {clean_file_path}: {e}")
+                safe_err = self._redact_text(str(e), url, should_hide_url)
+                logger.warning(f"Failed to read local file {display_url}: {safe_err}")
 
         # 若非本地文件，则执行网络镜像请求
         if not content:
@@ -169,33 +191,35 @@ class Fetcher:
             request_errors = []
             try:
                 for target_url in targets:
+                    display_target = self._mask_url(target_url, should_hide_url)
                     try:
-                        logger.debug(f"Fetching: {target_url}")
+                        logger.debug(f"Fetching: {display_target}")
                         if not verify_tls and self._external_client:
                             raise ValueError("verify_tls=false is unsupported with an externally supplied client")
-                        payload = await self._request_limited(client, target_url)
+                        payload = await self._request_limited(client, target_url, hide_url=should_hide_url)
                         if payload:
                             text = payload.decode('utf-8-sig', errors='ignore')
                             # 识别假 200（如反代 404/502 HTML、Cloudflare 质询页）
                             head_sample = text[:500].upper()
                             if '<!DOCTYPE' in head_sample or '<HTML' in head_sample:
-                                logger.debug(f"  - Target {target_url} returned HTML webpage instead of raw data, trying next mirror.")
+                                logger.debug(f"  - Target {display_target} returned HTML webpage instead of raw data, trying next mirror.")
                                 continue
                             content = text
                             break
                         else:
-                            logger.debug(f"  - Empty response for {target_url}")
+                            logger.debug(f"  - Empty response for {display_target}")
                     except Exception as e:
-                        request_errors.append(f"{target_url}: {type(e).__name__}: {e}")
-                        logger.debug(f"  - Request Exception on {target_url}: {e}")
+                        safe_err = self._redact_text(str(e), target_url, should_hide_url)
+                        request_errors.append(f"{display_target}: {type(e).__name__}: {safe_err}")
+                        logger.debug(f"  - Request Exception on {display_target}: {safe_err}")
             finally:
                 if close_client_after:
                     await client.aclose()
 
         if not content:
-            logger.warning(f"  - Failed to get any content for {url}")
+            logger.warning(f"  - Failed to get any content for {display_url}")
             detail = "; ".join(request_errors[-3:]) if 'request_errors' in locals() and request_errors else "no successful response"
-            raise RuntimeError(f"No content retrieved from source: {url} ({detail})")
+            raise RuntimeError(f"No content retrieved from source: {display_url} ({detail})")
 
         if is_recursive:
             found_urls = URL_EXTRACT_PATTERN.findall(content)
@@ -208,8 +232,8 @@ class Fetcher:
 
             if sub_urls:
                 sub_urls = list(dict.fromkeys(sub_urls))[:MAX_RECURSIVE_URLS]
-                logger.info(f"  - Fetching up to {len(sub_urls)} sub-urls in {url}")
-                tasks = [self.fetch_nodes(u, filters, is_private=is_private, verify_tls=verify_tls, recursion_depth=recursion_depth + 1) for u in sub_urls]
+                logger.info(f"  - Fetching up to {len(sub_urls)} sub-urls in {display_url}")
+                tasks = [self.fetch_nodes(u, filters, is_private=is_private, verify_tls=verify_tls, recursion_depth=recursion_depth + 1, hide_url=should_hide_url) for u in sub_urls]
                 results = await asyncio.gather(*tasks, return_exceptions=True)
                 all_nodes = []
                 failures = 0
@@ -218,9 +242,10 @@ class Fetcher:
                         all_nodes.extend(res)
                     else:
                         failures += 1
-                        logger.warning(f"Recursive child fetch failed: {type(res).__name__}: {res}")
+                        safe_res = self._redact_text(str(res), url, should_hide_url)
+                        logger.warning(f"Recursive child fetch failed: {type(res).__name__}: {safe_res}")
                 if failures == len(results):
-                    raise RuntimeError(f"All recursive child fetches failed for {url}")
+                    raise RuntimeError(f"All recursive child fetches failed for {display_url}")
                 return all_nodes
 
         # 解析内容
@@ -250,9 +275,9 @@ class Fetcher:
                 n.data['_is_private'] = True
 
         if nodes:
-            logger.info(f"  - Successfully parsed {len(nodes)} nodes from {url}")
+            logger.info(f"  - Successfully parsed {len(nodes)} nodes from {display_url}")
         else:
-            logger.warning(f"  - No nodes found in {url}")
+            logger.warning(f"  - No nodes found in {display_url}")
 
         return nodes
 
@@ -337,7 +362,16 @@ async def parallel_fetch(source_infos: List[Dict[str, Any]], timeout: float = 10
     使用全局连接池高效并行抓取，返回 (全量节点列表, 按源归类的明细列表)
     """
     async with Fetcher(timeout=timeout, connect_timeout=connect_timeout) as fetcher:
-        tasks = [fetcher.fetch_nodes(info['url'], info.get('filters'), is_private=info.get('is_private', False), verify_tls=info.get('verify_tls', True)) for info in source_infos]
+        tasks = [
+            fetcher.fetch_nodes(
+                info['url'],
+                info.get('filters'),
+                is_private=info.get('is_private', False),
+                verify_tls=info.get('verify_tls', True),
+                hide_url=info.get('hide_url'),
+            )
+            for info in source_infos
+        ]
         results = await asyncio.gather(*tasks, return_exceptions=True)
 
         all_nodes = []
@@ -345,13 +379,15 @@ async def parallel_fetch(source_infos: List[Dict[str, Any]], timeout: float = 10
         for info, res in zip(source_infos, results):
             s_name = info.get('name', '未命名源')
             is_priv = info.get('is_private', False)
+            should_hide = bool(info.get('hide_url')) or bool(is_priv)
             if isinstance(res, Exception) or not res:
+                err_msg = f'{type(res).__name__}: {Fetcher._redact_text(str(res), info.get("url", ""), should_hide)}' if isinstance(res, Exception) else 'No proxy nodes parsed'
                 source_results.append({
                     'name': s_name,
                     'nodes': [],
                     'is_private': is_priv,
                     'ok': False,
-                    'error': f'{type(res).__name__}: {res}' if isinstance(res, Exception) else 'No proxy nodes parsed'
+                    'error': err_msg
                 })
             else:
                 for n in res:

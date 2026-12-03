@@ -30,6 +30,7 @@ def _normalize_private_sources(data: Any) -> List[Dict[str, Any]]:
         if isinstance(item, dict):
             raw_priv = item.get('is_private')
             item['is_private'] = True if raw_priv is None else bool(raw_priv)
+            item['_hide_url'] = True
             valid_items.append(item)
     return valid_items
 
@@ -99,11 +100,13 @@ async def main():
             ignore = s.get('ignore')
             filters = {'ignore': ignore} if ignore else {}
             
+            is_priv = bool(s.get('is_private', False))
             source_infos.append({
                 'name': name,
                 'url': url,
                 'filters': filters,
-                'is_private': bool(s.get('is_private', False)),
+                'is_private': is_priv,
+                'hide_url': bool(s.get('_hide_url', False)) or is_priv,
                 # 仅在确认特定固定源证书异常且接受风险时配置 false；默认严格校验证书
                 'verify_tls': s.get('verify_tls', True) is not False
             })
@@ -124,7 +127,8 @@ async def main():
     successful_sources = sum(1 for result in raw_source_results if result.get("ok"))
     failed_sources = [result for result in raw_source_results if not result.get("ok")]
     for result in failed_sources:
-        logger.warning(f"Source failed ({result.get('name')}): {result.get('error')}")
+        display_name = "[私有源]" if result.get('is_private') else result.get('name')
+        logger.warning(f"Source failed ({display_name}): {result.get('error')}")
     logger.info(f"Fetched {raw_count} raw nodes from {successful_sources}/{active_source_count} sources.")
     if successful_sources == 0 or raw_count == 0:
         logger.error("No source returned parsable nodes; keeping existing generated subscriptions unchanged.")

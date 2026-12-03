@@ -292,5 +292,40 @@ hysteria2://pwd@5.6.7.8:443#Hy2Node
 
         asyncio.run(run_test())
 
+    def test_private_and_secret_url_redacted_in_logs_and_errors(self):
+        import asyncio
+        from unittest.mock import patch, AsyncMock
+        from core.fetcher import REDACTED_URL_PLACEHOLDER
+        from utils.logger import logger
+
+        secret_url = "https://secret-airport.example.com/link/AbCdEf123456?clash=3"
+
+        async def run_test():
+            async with Fetcher() as f:
+                # 1. 抓取成功时：即使 is_private=False，只要 hide_url=True，日志不得出现域名或 token
+                with patch.object(f, "_request_limited", new=AsyncMock(return_value=b"ss://YWVzLTEyOC1nY206cGFzcw==@1.2.3.4:443#Node1")):
+                    with self.assertLogs(logger, level="INFO") as cm:
+                        nodes = await f.fetch_nodes(secret_url, is_private=False, hide_url=True)
+                self.assertEqual(len(nodes), 1)
+                joined = "\n".join(cm.output)
+                self.assertIn(REDACTED_URL_PLACEHOLDER, joined)
+                self.assertNotIn("secret-airport.example.com", joined)
+                self.assertNotIn("AbCdEf123456", joined)
+
+                # 2. 抓取异常失败时：is_private=True（默认 hide_url）也不得在日志或异常中泄露域名/URL
+                with patch.object(f, "_request_limited", side_effect=RuntimeError(f"Connect failed for {secret_url}")):
+                    with self.assertLogs(logger, level="WARNING") as cm_err:
+                        with self.assertRaises(RuntimeError) as exc_ctx:
+                            await f.fetch_nodes(secret_url, is_private=True)
+                err_text = str(exc_ctx.exception)
+                err_logs = "\n".join(cm_err.output)
+                self.assertIn(REDACTED_URL_PLACEHOLDER, err_text)
+                self.assertNotIn("secret-airport.example.com", err_text)
+                self.assertNotIn("AbCdEf123456", err_text)
+                self.assertNotIn("secret-airport.example.com", err_logs)
+                self.assertNotIn("AbCdEf123456", err_logs)
+
+        asyncio.run(run_test())
+
 if __name__ == "__main__":
     unittest.main()
