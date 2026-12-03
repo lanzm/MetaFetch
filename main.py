@@ -17,7 +17,7 @@ TEMPLATE_FILE = "config.yaml"
 OUTPUT_FILE = "list.meta.yml"
 
 def _normalize_private_sources(data: Any) -> List[Dict[str, Any]]:
-    """规范化私有源数据结构并自动注入 is_private=True 标记"""
+    """规范化私有源数据结构：未显式配置 is_private 时默认标记为 True，支持显式设为 False 以普通源汇总"""
     if isinstance(data, list):
         items = data
     elif isinstance(data, dict):
@@ -28,7 +28,8 @@ def _normalize_private_sources(data: Any) -> List[Dict[str, Any]]:
     valid_items = []
     for item in items:
         if isinstance(item, dict):
-            item['is_private'] = True
+            raw_priv = item.get('is_private')
+            item['is_private'] = True if raw_priv is None else bool(raw_priv)
             valid_items.append(item)
     return valid_items
 

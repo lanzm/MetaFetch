@@ -58,6 +58,24 @@ sources:
         self.assertEqual(dict_sources[0]['name'], 'priv_dict')
         self.assertTrue(dict_sources[0]['is_private'])
 
+        # 4. 验证显式配置 is_private: false 时尊重配置，按普通源汇总（缺省/null 仍默认为 True）
+        mixed_yaml = """
+sources:
+  - name: hidden_normal
+    url: https://example.com/normal
+    is_private: false
+  - name: default_priv
+    url: https://example.com/priv
+  - name: null_priv
+    url: https://example.com/null_priv
+    is_private:
+"""
+        mixed_sources = _normalize_private_sources(yaml.safe_load(mixed_yaml))
+        self.assertEqual(len(mixed_sources), 3)
+        self.assertFalse(mixed_sources[0]['is_private'])
+        self.assertTrue(mixed_sources[1]['is_private'])
+        self.assertTrue(mixed_sources[2]['is_private'])
+
     def test_main_keeps_existing_output_when_all_nodes_are_invalid(self):
         import asyncio
         import tempfile
