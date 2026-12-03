@@ -8,7 +8,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-频道交流-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/MetaFetchNodes)
 <!-- STATS_BADGE_START -->
-![Update](https://img.shields.io/badge/Updated-2026--12--03_14%3A37%3A04-green.svg?style=flat-square)
+![Update](https://img.shields.io/badge/Updated-2026--12--03_14%3A44%3A49-green.svg?style=flat-square)
 ![Nodes](https://img.shields.io/badge/Valid_Nodes-216-orange.svg?style=flat-square)
 ![Sources](https://img.shields.io/badge/Active_Sources-8-blue.svg?style=flat-square)
 <!-- STATS_BADGE_END -->
@@ -104,8 +104,8 @@
 ## 📊 节点分布统计
 
 <!-- STATS_TABLE_START -->
-> 更新时间：`2026-12-03 14:37:04`
-> 运行分析：从 `8` 个活跃源中抓取 `430` 个节点，耗时 `2.65s`。去重后保留 `216` 个有效节点。
+> 更新时间：`2026-12-03 14:44:49`
+> 运行分析：从 `8` 个活跃源中抓取 `430` 个节点，耗时 `2.75s`。去重后保留 `216` 个有效节点。
 
 <div style="overflow-x: auto;">
 
@@ -121,7 +121,7 @@
 <!-- SOURCE_STATS_TABLE_START -->
 ### 📡 各订阅源贡献度明细
 
-> 数据计算时间：`2026-12-03 14:37:01`
+> 数据计算时间：`2026-12-03 14:44:46`
 
 <table width="100%"><tr><td>
 
