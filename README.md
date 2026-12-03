@@ -8,7 +8,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-频道交流-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/MetaFetchNodes)
 <!-- STATS_BADGE_START -->
-![Update](https://img.shields.io/badge/Updated-2026--12--04_06%3A00%3A32-green.svg?style=flat-square)
+![Update](https://img.shields.io/badge/Updated-2026--12--04_07%3A00%3A30-green.svg?style=flat-square)
 ![Nodes](https://img.shields.io/badge/Valid_Nodes-110-orange.svg?style=flat-square)
 ![Sources](https://img.shields.io/badge/Active_Sources-8-blue.svg?style=flat-square)
 <!-- STATS_BADGE_END -->
@@ -104,14 +104,14 @@
 ## 📊 节点分布统计
 
 <!-- STATS_TABLE_START -->
-> 更新时间：`2026-12-04 06:00:32`
-> 运行分析：从 `8` 个活跃源中抓取 `214` 个节点，耗时 `2.52s`。去重后保留 `110` 个有效节点。
+> 更新时间：`2026-12-04 07:00:30`
+> 运行分析：从 `8` 个活跃源中抓取 `214` 个节点，耗时 `2.05s`。去重后保留 `110` 个有效节点。
 
 <div style="overflow-x: auto;">
 
-| 地区分布 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇩🇪德国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇫🇮芬兰 | 🇮🇪爱尔兰 | 🇦🇪阿联酋 | 🇪🇪爱沙尼亚 | 🌍其他 | **总计** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **数量** | 2 | 7 | 66 | 1 | 4 | 1 | 7 | 5 | 1 | 1 | 1 | 2 | 12 | **110** |
+| 地区分布 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇩🇪德国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇫🇮芬兰 | 🇮🇪爱尔兰 | 🇦🇪阿联酋 | 🌍其他 | **总计** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **数量** | 2 | 7 | 65 | 1 | 4 | 1 | 9 | 5 | 1 | 1 | 1 | 13 | **110** |
 
 </div>
 <!-- STATS_TABLE_END -->
@@ -121,7 +121,7 @@
 <!-- SOURCE_STATS_TABLE_START -->
 ### 📡 各订阅源贡献度明细
 
-> 数据计算时间：`2026-12-04 06:00:29`
+> 数据计算时间：`2026-12-04 07:00:28`
 
 <table width="100%"><tr><td>
 
