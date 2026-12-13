@@ -8,7 +8,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-频道交流-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/MetaFetchNodes)
 <!-- STATS_BADGE_START -->
-![Update](https://img.shields.io/badge/Updated-2026--12--14_04%3A00%3A32-green.svg?style=flat-square)
+![Update](https://img.shields.io/badge/Updated-2026--12--14_05%3A00%3A29-green.svg?style=flat-square)
 ![Nodes](https://img.shields.io/badge/Valid_Nodes-220-orange.svg?style=flat-square)
 ![Sources](https://img.shields.io/badge/Active_Sources-8-blue.svg?style=flat-square)
 <!-- STATS_BADGE_END -->
@@ -104,14 +104,14 @@
 ## 📊 节点分布统计
 
 <!-- STATS_TABLE_START -->
-> 更新时间：`2026-12-14 04:00:32`
-> 运行分析：从 `8` 个活跃源中抓取 `461` 个节点，耗时 `1.28s`。去重后保留 `220` 个有效节点。
+> 更新时间：`2026-12-14 05:00:29`
+> 运行分析：从 `8` 个活跃源中抓取 `461` 个节点，耗时 `1.36s`。去重后保留 `220` 个有效节点。
 
 <div style="overflow-x: auto;">
 
-| 地区分布 | 🇭🇰香港 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇰🇷韩国 | 🇩🇪德国 | 🇬🇧英国 | 🇫🇷法国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇨🇭瑞士 | 🇮🇳印度 | 🇨🇳中国 | 🇸🇪瑞典 | 🇵🇱波兰 | 🇦🇪阿联酋 | 🇪🇪爱沙尼亚 | 🌍其他 | **总计** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **数量** | 3 | 3 | 32 | 74 | 13 | 1 | 10 | 24 | 2 | 3 | 19 | 3 | 2 | 1 | 1 | 1 | 1 | 1 | 2 | 24 | **220** |
+| 地区分布 | 🇭🇰香港 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇰🇷韩国 | 🇩🇪德国 | 🇬🇧英国 | 🇫🇷法国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇨🇭瑞士 | 🇮🇳印度 | 🇨🇳中国 | 🇸🇪瑞典 | 🇵🇱波兰 | 🇪🇪爱沙尼亚 | 🌍其他 | **总计** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **数量** | 3 | 3 | 32 | 74 | 13 | 1 | 10 | 24 | 2 | 3 | 19 | 4 | 1 | 1 | 1 | 1 | 1 | 2 | 25 | **220** |
 
 </div>
 <!-- STATS_TABLE_END -->
@@ -121,7 +121,7 @@
 <!-- SOURCE_STATS_TABLE_START -->
 ### 📡 各订阅源贡献度明细
 
-> 数据计算时间：`2026-12-14 04:00:31`
+> 数据计算时间：`2026-12-14 05:00:27`
 
 <table width="100%"><tr><td>
 
