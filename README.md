@@ -8,7 +8,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-频道交流-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/MetaFetchNodes)
 <!-- STATS_BADGE_START -->
-![Update](https://img.shields.io/badge/Updated-2026--12--16_08%3A00%3A28-green.svg?style=flat-square)
+![Update](https://img.shields.io/badge/Updated-2026--12--16_09%3A00%3A30-green.svg?style=flat-square)
 ![Nodes](https://img.shields.io/badge/Valid_Nodes-215-orange.svg?style=flat-square)
 ![Sources](https://img.shields.io/badge/Active_Sources-8-blue.svg?style=flat-square)
 <!-- STATS_BADGE_END -->
@@ -104,14 +104,14 @@
 ## 📊 节点分布统计
 
 <!-- STATS_TABLE_START -->
-> 更新时间：`2026-12-16 08:00:28`
-> 运行分析：从 `8` 个活跃源中抓取 `463` 个节点，耗时 `1.14s`。去重后保留 `215` 个有效节点。
+> 更新时间：`2026-12-16 09:00:30`
+> 运行分析：从 `8` 个活跃源中抓取 `463` 个节点，耗时 `1.46s`。去重后保留 `215` 个有效节点。
 
 <div style="overflow-x: auto;">
 
-| 地区分布 | 🇭🇰香港 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇰🇷韩国 | 🇩🇪德国 | 🇬🇧英国 | 🇫🇷法国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇨🇭瑞士 | 🇮🇳印度 | 🇧🇷巴西 | 🇸🇪瑞典 | 🇵🇱波兰 | 🌍其他 | **总计** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **数量** | 4 | 2 | 25 | 72 | 14 | 2 | 13 | 24 | 2 | 2 | 19 | 2 | 1 | 2 | 2 | 1 | 1 | 27 | **215** |
+| 地区分布 | 🇭🇰香港 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇰🇷韩国 | 🇩🇪德国 | 🇬🇧英国 | 🇫🇷法国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇨🇭瑞士 | 🇮🇳印度 | 🇧🇷巴西 | 🇫🇮芬兰 | 🇸🇪瑞典 | 🇵🇱波兰 | 🇪🇪爱沙尼亚 | 🌍其他 | **总计** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **数量** | 4 | 2 | 25 | 63 | 14 | 2 | 13 | 24 | 2 | 2 | 27 | 2 | 1 | 2 | 2 | 1 | 1 | 1 | 1 | 26 | **215** |
 
 </div>
 <!-- STATS_TABLE_END -->
@@ -121,7 +121,7 @@
 <!-- SOURCE_STATS_TABLE_START -->
 ### 📡 各订阅源贡献度明细
 
-> 数据计算时间：`2026-12-16 08:00:27`
+> 数据计算时间：`2026-12-16 09:00:28`
 
 <table width="100%"><tr><td>
 
