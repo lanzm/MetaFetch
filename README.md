@@ -8,7 +8,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-频道交流-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/MetaFetchNodes)
 <!-- STATS_BADGE_START -->
-![Update](https://img.shields.io/badge/Updated-2026--12--31_18%3A00%3A31-green.svg?style=flat-square)
+![Update](https://img.shields.io/badge/Updated-2026--12--31_19%3A00%3A33-green.svg?style=flat-square)
 ![Nodes](https://img.shields.io/badge/Valid_Nodes-225-orange.svg?style=flat-square)
 ![Sources](https://img.shields.io/badge/Active_Sources-8-blue.svg?style=flat-square)
 <!-- STATS_BADGE_END -->
@@ -104,14 +104,14 @@
 ## 📊 节点分布统计
 
 <!-- STATS_TABLE_START -->
-> 更新时间：`2026-12-31 18:00:31`
-> 运行分析：从 `8` 个活跃源中抓取 `432` 个节点，耗时 `1.69s`。去重后保留 `225` 个有效节点。
+> 更新时间：`2026-12-31 19:00:33`
+> 运行分析：从 `8` 个活跃源中抓取 `432` 个节点，耗时 `1.62s`。去重后保留 `225` 个有效节点。
 
 <div style="overflow-x: auto;">
 
-| 地区分布 | 🇭🇰香港 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇩🇪德国 | 🇬🇧英国 | 🇫🇷法国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇨🇭瑞士 | 🇮🇳印度 | 🇹🇭泰国 | 🇮🇹意大利 | 🇪🇸西班牙 | 🇨🇳中国 | 🇷🇴罗马尼亚 | 🇫🇮芬兰 | 🇸🇪瑞典 | 🇵🇱波兰 | 🇦🇹奥地利 | 🇰🇿哈萨克斯坦 | 🇺🇦乌克兰 | 🇭🇺匈牙利 | 🇧🇬保加利亚 | 🇪🇪爱沙尼亚 | 🌍其他 | **总计** |
+| 地区分布 | 🇭🇰香港 | 🇹🇼台湾 | 🇯🇵日本 | 🇺🇸美国 | 🇸🇬新加坡 | 🇩🇪德国 | 🇬🇧英国 | 🇫🇷法国 | 🇷🇺俄罗斯 | 🇨🇦加拿大 | 🇳🇱荷兰 | 🇨🇭瑞士 | 🇹🇭泰国 | 🇮🇹意大利 | 🇪🇸西班牙 | 🇨🇳中国 | 🇫🇮芬兰 | 🇸🇪瑞典 | 🇵🇱波兰 | 🇦🇹奥地利 | 🇦🇪阿联酋 | 🇰🇿哈萨克斯坦 | 🇺🇦乌克兰 | 🇭🇺匈牙利 | 🇧🇬保加利亚 | 🇿🇦南非 | 🇪🇪爱沙尼亚 | 🌍其他 | **总计** |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **数量** | 2 | 1 | 11 | 55 | 3 | 30 | 10 | 4 | 4 | 3 | 30 | 2 | 1 | 1 | 1 | 2 | 1 | 1 | 3 | 1 | 11 | 4 | 2 | 9 | 2 | 2 | 3 | 26 | **225** |
+| **数量** | 2 | 1 | 5 | 55 | 4 | 32 | 8 | 6 | 2 | 3 | 35 | 3 | 1 | 1 | 2 | 1 | 3 | 1 | 10 | 6 | 1 | 2 | 9 | 2 | 3 | 1 | 2 | 24 | **225** |
 
 </div>
 <!-- STATS_TABLE_END -->
@@ -121,7 +121,7 @@
 <!-- SOURCE_STATS_TABLE_START -->
 ### 📡 各订阅源贡献度明细
 
-> 数据计算时间：`2026-12-31 18:00:29`
+> 数据计算时间：`2026-12-31 19:00:31`
 
 <table width="100%"><tr><td>
 
